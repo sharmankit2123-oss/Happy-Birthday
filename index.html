@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Teacher</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  overflow:hidden;
+  background:linear-gradient(270deg,#ff758c,#ff7eb3,#ffd1dc);
+  background-size:600% 600%;
+  animation:bg 10s infinite;
+  color:white;
+  text-align:center;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* INTRO LAYER */
+.intro{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.intro-box{
+  text-align:center;
+}
+
+.cake{
+  font-size:5rem;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+.balloon{
+  position:absolute;
+  bottom:-100px;
+  font-size:3rem;
+  animation:float 6s infinite linear;
+}
+
+@keyframes float{
+  to{transform:translateY(-120vh)}
+}
+
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:white;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.cut-btn{
+  margin-top:20px;
+  padding:14px 30px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff5e78;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+/* MAIN CONTENT */
+.main{
+  display:none;
+}
+
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:3rem;
+  margin-bottom:15px;
+}
+
+button{
+  padding:14px 30px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff5e78;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.section{
+  padding:80px 20px;
+}
+
+.box{
+  max-width:700px;
+  margin:auto;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  padding:35px;
+  border-radius:25px;
+}
+
+footer{
+  padding:25px;
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <div class="intro-box">
+    <div class="cake">🎂</div>
+    <h2>A Celebration for the One Who Inspires Us..🥳💖</h2>
+    <button class="cut-btn" onclick="startCelebration()">Cut the cake to start celebration🎉</button>
+  </div>
+</div>
+
+<!-- BALLOONS -->
+<span class="balloon" style="left:10%">🎈</span>
+<span class="balloon" style="left:40%">🎈</span>
+<span class="balloon" style="left:70%">🎈</span>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN -->
+<div class="main" id="main">
+  <section class="hero">
+    <div>
+      <h1>Happy Birthday, Best Teacher ✨</h1>
+      <p>May you can achieve anything you want in your life..💖</p>
+      <br>
+      <button onclick="scrollToMsg()">Start Celebration 🎉</button>
+    </div>
+  </section>
+
+  <section class="section" id="msg">
+    <div class="box">
+      <p>Happy Birthday to the teacher who turns confusion into clarity.</p>
+      <p>Your guidance inspires confidence and curiosity.</p>
+      <p>May your life be filled with respect and happiness.</p>
+      <p>Thank you for everything ✨</p>
+    </div>
+  </section>
+
+  <footer>
+    Made with ❤️ for the best teacher by <strong>Ankit</strong>
+  </footer>
+</div>
+
+<script>
+function startCelebration(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+  document.body.style.overflow="auto";
+  document.getElementById("bgMusic").play();
+
+  // confetti burst
+  for(let i=0;i<80;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function scrollToMsg(){
+  document.getElementById("msg").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
